@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node tests/core.test.mjs && node tests/dataset.test.mjs",
+    "test": "node tests/core.test.mjs && node tests/dataset.test.mjs && node tests/pipeline.test.mjs",
     "demo": "node examples/synthetic.mjs",
     "bench": "node benchmarks/kernel.mjs",
     "validate": "node tools/validate-gold.mjs"

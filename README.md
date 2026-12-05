@@ -22,3 +22,6 @@ Sensor/AFE/ADC (external) → synchronized samples → causal DSP → windows �
 - Research only. Not a clinical device. Use isolated acquisition and approved consent before collecting human signals.
 
 [Architecture](docs/ARCHITECTURE.md) · [Dataset](datasets/README.md) · [Benchmark gates](docs/VALIDATION.md) · [Integration](docs/INTEGRATION.md)
+
+## Streaming API
+Use `BioTritPipeline` from `src/pipeline.mjs` to run causal filtering, aligned windows, quality gate and calibrated FP/INT8/trit paths. It returns `no_model` unless an explicit version-matched backend is supplied. See [Model contract](docs/MODEL_CONTRACT.md).
