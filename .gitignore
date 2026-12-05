@@ -1,0 +1,11 @@
+node_modules/
+native/target/
+data/
+datasets/gold/
+*.wav
+*.edf
+*.npy
+*.npz
+*.bin
+*.safetensors
+.env

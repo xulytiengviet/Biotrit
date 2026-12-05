@@ -1,0 +1,7 @@
+# CVNSS4.0-BioSignal-GOLD
+Status: **AWAITING OWNER DATA**. No human recordings or training results included. Store private data outside this public repository or in ignored datasets/gold/. Do not upload identifiable or unconsented records. Synthetic fixtures are test-only.
+Use UTF-8 JSONL, one recording per row. Required schema v1:
+- schema_version=1, source=human, recording_id, subject_id (pseudonymous), session_id, split=train|validation|test, speech_mode=voiced|whisper|silent|rest, dialect, consent_scope (approval reference, not identifying document), codec_version, codec_sha256, duration_us.
+- channels[]: channel_id, modality=semg|strain|contact_audio|reference_audio|imu, path (relative), sha256, rate_hz, clock_id, start_us, sample_count, unit.
+- labels[]: cqn (NFC), cvnss4 (string or null when unresolved), tone=ngang|sac|huyen|hoi|nga|nang|unknown, start_us, end_us. Sorted nonoverlapping intervals. Rest may have no labels.
+Run npm run validate -- /private/path/manifest.jsonl. Validation checks metadata, subject split isolation, duplicate digest leakage, file existence and SHA-256. It does not verify consent, sensor format, timing drift, actual label accuracy or recording identity. Keep raw signal and acquisition settings in controlled storage; no synthetic-to-GOLD substitution. Train scaler only on train; freeze test before model tuning. Use a separate protocol for multiple annotations, continuous sentences, clock calibration, dialect review and withdrawal. Never log subject identities.

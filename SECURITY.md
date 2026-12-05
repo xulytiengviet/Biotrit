@@ -1,0 +1,2 @@
+# Security and research safety
+Do not publish raw human biosignals, identity, consent forms, secrets, or unreviewed models. Use private storage, documented retention and deletion. Treat manifests as untrusted. Report security issues privately to the repository owner. No clinical claims; not for diagnosis, emergency communication or safety-critical actuation. Human-contact hardware requires independent electrical safety review. Fail closed on unknown codec, malformed frames, and low confidence.
