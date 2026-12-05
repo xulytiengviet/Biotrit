@@ -18,3 +18,23 @@ jobs:
       - run: npm run bench
       - run: rustup toolchain install 1.85.0 --profile minimal
       - run: cargo +1.85.0 test --manifest-path native/Cargo.toml --offline
+  wire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: cc -std=c11 -Wall -Wextra -Werror tests/bt2_c.c -o /tmp/bt2-c
+      - run: node tests/cross-wire.mjs /tmp/bt2-c
+      - run: python3 -m py_compile tools/silentwear-export.py tools/capture-serial.py
+  esp32s3:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v5.4.2
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          . /opt/esp/idf/export.sh
+          cd firmware/esp32s3
+          idf.py set-target esp32s3
+          idf.py build

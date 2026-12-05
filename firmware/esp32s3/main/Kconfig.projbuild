@@ -1,0 +1,7 @@
+menu "BioTrit bench source"
+config BIOTRIT_BENCH_ADC
+    bool "Enable bench-only ADC1 input instead of synthetic generator"
+    default n
+    help
+        Not for human-contact acquisition. Use only a non-human bench signal.
+endmenu

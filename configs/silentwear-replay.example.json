@@ -1,0 +1,24 @@
+{
+  "rateHz": 1000,
+  "columns": [
+    "Ch_0",
+    "Ch_1"
+  ],
+  "scale": [
+    1,
+    1
+  ],
+  "offset": [
+    0,
+    0
+  ],
+  "unit": "source-unverified",
+  "highHz": 20,
+  "lowHz": 200,
+  "clipLevel": [
+    1000000,
+    1000000
+  ],
+  "window": 256,
+  "hop": 128
+}

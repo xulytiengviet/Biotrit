@@ -1,0 +1,8 @@
+# Hardware adapter v1 (BioTrit 0.2)
+BioGAP: parse one complete EXG BLE notification (211 bytes) using decodeEXG/BioGAPAdapter. Explicit rate, endian, board ID, channel map, scale and offset. No automatic BLE pairing or control, no PPG multiplexing. Counter and clock rollover tracked; gap resets DSP. For raw counts set scale=1, offset=0, unit=count. For calibrated uV use independently verified AFE metadata. Do not guess gains. Source: https://github.com/pulp-bio/BioGAP/blob/a06bbb1a4efc72a73c9cb193912b428aef4f0760/Documentation/firmware/data_formats.md
+SilentWear: replay raw Ch_N columns and original Label_int/Label_str, never relabel as Vietnamese or GOLD. HDF5 export helper (optional pandas/PyTables) uses explicit rate and channel list. Source: https://github.com/pulp-bio/SilentWear/blob/main/utils/I_data_preparation/read_bio_file.py
+sEMG: hardware-neutral calibrated sample ingress; do not directly wire electrodes to ESP32. Only isolated, independently reviewed acquisition hardware for human contact. Bench generator/ADC path is not human-use hardware.
+ESP32-S3: BT2 binary UART parser, CRC32, bounded frame, clock/sequence tracking. Firmware default synthetic, optional bench ADC only. No BLE claims.
+Cross-device clock alignment/resampling is not implemented. One stream/one board per adapter; do not fuse disparate clocks. Reset by constructing new adapter and calling pipeline.reset() at session/reconnect. BioGAP timestamp means last sample in packet; first timestamps may be negative relative to device epoch near startup. No interpolation across gaps.
+
+Generic sEMG adapter: src/semg.mjs; accepts timestamped calibrated vectors and checks discontinuity. SilentWear replay CLI: tools/replay-silentwear.mjs.

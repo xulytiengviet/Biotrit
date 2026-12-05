@@ -9,3 +9,12 @@ datasets/gold/
 *.bin
 *.safetensors
 .env
+
+*.bt2
+*.h5
+*.hdf5
+*.bio
+__pycache__/
+firmware/esp32s3/build/
+firmware/esp32s3/sdkconfig
+firmware/esp32s3/sdkconfig.old

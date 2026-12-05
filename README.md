@@ -1,4 +1,4 @@
-# BioTrit — CVNSS4.0 Native Bio-Signal Core v0.1.0
+# BioTrit — CVNSS4.0 Native Bio-Signal Core v0.2.0
 Nền tảng nghiên cứu xử lý tín hiệu sinh học → DSP → trit → ngữ âm tiếng Việt. Research preview; chưa có dữ liệu GOLD, mô hình huấn luyện hoặc kiểm chứng thiết bị/người thật.
 
 ## Quickstart
@@ -25,3 +25,8 @@ Sensor/AFE/ADC (external) → synchronized samples → causal DSP → windows �
 
 ## Streaming API
 Use `BioTritPipeline` from `src/pipeline.mjs` to run causal filtering, aligned windows, quality gate and calibrated FP/INT8/trit paths. It returns `no_model` unless an explicit version-matched backend is supplied. See [Model contract](docs/MODEL_CONTRACT.md).
+
+## Hardware integration v0.2
+BioGAP EXG packet adapter; SilentWear HDF replay export; ESP32-S3 bench firmware and BT2 CRC32 serial protocol; explicit clock/sequence gap handling. `npm run hardware` runs synthetic transport/DSP integration. See [adapters](adapters/README.md), [protocol](docs/HARDWARE_PROTOCOL.md), [firmware](firmware/esp32s3/README.md), [acceptance](docs/HARDWARE_ACCEPTANCE.md). No physical hardware verified, no GOLD, no direct BLE connection.
+
+[Hardware quickstart](docs/HARDWARE_QUICKSTART.md) · Generic sEMG ingress: `src/semg.mjs`.

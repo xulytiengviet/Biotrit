@@ -1,15 +1,16 @@
 {
   "name": "biotrit-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "test": "node tests/core.test.mjs && node tests/dataset.test.mjs && node tests/pipeline.test.mjs",
+    "test": "node tests/core.test.mjs && node tests/dataset.test.mjs && node tests/pipeline.test.mjs && node tests/hardware.test.mjs && node examples/hardware-synthetic.mjs && node tests/semg.test.mjs",
     "demo": "node examples/synthetic.mjs",
     "bench": "node benchmarks/kernel.mjs",
-    "validate": "node tools/validate-gold.mjs"
+    "validate": "node tools/validate-gold.mjs",
+    "hardware": "node examples/hardware-synthetic.mjs"
   }
 }
